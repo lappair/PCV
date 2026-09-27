@@ -54,6 +54,12 @@ while True:
     blue_frame[:,:,2] = 0
     blue_frame[:,:,1] = 0
 
+    cool_frame = frame.copy().astype(np.int16)
+    cool_frame[:,:,0] = np.clip(cool_frame[:,:,0] + 30, 0, 255)  # boost blue
+    cool_frame[:,:,2] = np.clip(cool_frame[:,:,2] - 20, 0, 255)  # reduce red
+    cool_frame = cool_frame.astype(np.uint8)
+    cv2.imshow("Video Cool", cool_frame)
+
     hsv_frame = cv2.cvtColor(frame, cv2.COLOR_BGR2HSV).astype(np.float32)
     hsv_frame[:, :, 1] = np.clip(hsv_frame[:, :, 1] * sat_scale, 0, 255)
     hsv_frame = hsv_frame.astype(np.uint8)
